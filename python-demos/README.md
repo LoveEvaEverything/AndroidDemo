@@ -1,61 +1,60 @@
 # 课堂小 App：？ + ？ = ？
 
-学生写了一阵 `print` / `input` 会觉得闷。不要急着上 EasyGUI 做一堆弹窗，也不要一上来做待办、番茄钟。
+很多学校用 **EasyGUI**。机房熟、教材熟、学生装一次就能跑，这套 demo 就按它来。
 
-先做最小的一个窗口：
+先做最小的一件事：问两个整数，弹出和。
 
 ```text
-[ 12 ]  +  [ 5 ]  =  17
+12  +  5  =  17
 ```
 
-这就是一个能在电脑上双击跑起来的小软件。
+学生本来就会的 `input` / `int` / `print`，换成 `integerbox` / `msgbox` 就行。
 
-## 用 EasyGUI 吗？
+## 课堂主线（EasyGUI）
 
-**对比可以，当主力不合适。**
+先装一次（有的机房已经装过）：
 
-EasyGUI 是一个接一个弹窗：问第一个数 → 问第二个数 → 再弹结果。像考试答题，不像 App。学生玩两下就又无聊了。
+```bash
+pip install easygui
+```
 
-更好的起点：
+在 `python-demos` 目录里：
 
-| 选择 | 要不要装包 | 适合课堂的原因 |
+```bash
+python plus_easygui.py            # 主 demo：你出两个数
+python plus_easygui_practice.py   # 电脑出题，学生填答案
+```
+
+Windows 上如果 `python` 不行，改成 `py plus_easygui.py`。
+
+带法：
+
+1. 先用命令行写加法，大约 5 行。
+2. 打开 `plus_easygui.py`，对照：`input` 变成 `integerbox`，`print` 变成 `ynbox`。
+3. 让学生把 `+` 改成 `-` 或 `*`。
+4. 再跑口算版，加「答对几题」。
+
+点弹窗的「取消」就会退出，不用再教关程序。
+
+## 下一节（可选）：一个窗口
+
+如果学生问「能不能两个框同时看见」，再看 tkinter。不是必须，也不用先否定 EasyGUI。
+
+```bash
+python plus_window.py      # 一个窗口：? + ? = ?
+python plus_practice.py    # 窗口口算
+python plus_modern.py      # 好看一点，需 pip install customtkinter
+```
+
+| 选择 | 学校里常见吗 | 什么时候用 |
 | --- | --- | --- |
-| **tkinter**（推荐先用） | 不用，Python 自带 | 一个窗口、两个输入框、一个按钮 |
-| CustomTkinter | `pip install customtkinter` | 同一套思路，皮肤好看一点 |
-| EasyGUI | `pip install easygui` | 只用来对比「弹窗 vs 窗口」 |
-
-## 三个 demo
-
-在 `python-demos` 目录里打开终端：
-
-```bash
-python plus_window.py      # 主 demo：窗口里 ? + ? = ?
-python plus_practice.py    # 还是加法，电脑出题，学生填答案
-python plus_easygui.py     # 弹窗版，用来对比
-python plus_modern.py      # 好看一点的同一窗口，需先 pip
-```
-
-Windows 上如果 `python` 不行，改成 `py plus_window.py`。
-
-可选美化版：
-
-```bash
-pip install -r requirements.txt
-python plus_modern.py
-```
-
-## 课堂上怎么带
-
-1. 先让学生自己用 `input` 写命令行加法，约 5 行。
-2. 跑 `plus_easygui.py`：还是一问一答，只是换成弹窗。
-3. 跑 `plus_window.py`：两个框同时在，点按钮出结果。问学生「哪个更像软件」。
-4. 把 `plus_window.py` 投影出来，对着代码改：把 `+` 换成 `-`，或加一个清空按钮。
-5. 有余力再跑 `plus_practice.py`，让他们加「答对几题」或改成乘法。
+| **EasyGUI** | 很多学校、教材都用 | 这节课的主力 |
+| tkinter | Python 自带 | 学生想要一个不关的窗口 |
+| CustomTkinter | 较少 | 想把窗口做得好看一点 |
 
 ## 文件
 
-- `plus_window.py` / `plus_practice.py` / `plus_easygui.py` / `plus_modern.py`：四个界面
-- `logic/plus.py`：把文字变成数字再相加，方便测试，也方便讲「界面和计算可以分开」
+- `plus_easygui.py` / `plus_easygui_practice.py`：学校主线
+- `plus_window.py` / `plus_practice.py` / `plus_modern.py`：可选窗口
+- `logic/plus.py`：相加，界面和计算分开
 - `tests/test_plus.py`：`python -m unittest discover -s tests`
-
-学生电脑没装过包时，只用前两个 tkinter 文件就够。
