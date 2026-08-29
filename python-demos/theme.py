@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import platform
-
 import customtkinter as ctk
+
+from fonts import family
 
 
 def setup_theme() -> None:
@@ -13,11 +13,4 @@ def setup_theme() -> None:
 
 
 def ui_font(size: int = 16, weight: str = "normal") -> ctk.CTkFont:
-    system = platform.system()
-    if system == "Windows":
-        family = "Microsoft YaHei"
-    elif system == "Darwin":
-        family = "PingFang SC"
-    else:
-        family = "WenQuanYi Micro Hei"
-    return ctk.CTkFont(family=family, size=size, weight=weight)
+    return ctk.CTkFont(family=family(), size=size, weight=weight)

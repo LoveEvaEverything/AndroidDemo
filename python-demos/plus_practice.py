@@ -7,6 +7,7 @@ import random
 import tkinter as tk
 from tkinter import font as tkfont
 
+from fonts import family
 from logic.plus import add, parse_number
 
 
@@ -20,10 +21,9 @@ def main() -> None:
     win.geometry("520x260")
     win.resizable(False, False)
 
-    family = "Microsoft YaHei" if win.tk.call("tk", "windowingsystem") == "win32" else "TkDefaultFont"
-    title_font = tkfont.Font(family=family, size=20)
-    number_font = tkfont.Font(family=family, size=28)
-    tip_font = tkfont.Font(family=family, size=13)
+    title_font = tkfont.Font(family=family(), size=20)
+    number_font = tkfont.Font(family=family(), size=28)
+    tip_font = tkfont.Font(family=family(), size=13)
 
     tk.Label(win, text="口算：？ + ？ = ？", font=title_font).pack(pady=(24, 12))
 
